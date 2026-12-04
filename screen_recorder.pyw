@@ -311,8 +311,23 @@ def _has_full_flag():
 
 
 def _is_demo_edition():
-    """The MIT edition has no trial expiry or paid activation requirement."""
-    return False
+    """Демо-сборка? Полная версия — если есть:
+      • файл лицензии с правильной меткой (это дал ключ активации), или
+      • метка полной версии full.flag.
+    Всё остальное — демо на 3 дня.
+    Метка демо (demo.flag) специально НЕ считается признаком полной версии:
+    скопировали папку, удалили файл — версия от этого полной не становится."""
+    try:
+        if _has_license() or _has_full_flag():
+            return False
+        # Файл лицензии есть, но метка не совпала (или повреждён) —
+        # считаем полной: человек уже заплатил, демо-режим ему не нужен.
+        if os.path.isfile(os.path.join(APP_DIR, LICENSE_FILE)):
+            return False
+        return True
+    except Exception:
+        return True
+
 
 
 # ============================================================

@@ -23,6 +23,10 @@ after acceptance; they are not represented as already active.
 
 ## Build origin and scope
 
+The application includes a three-day demo and local paid-activation checks.
+Their acceptability for Foundation signing has not been confirmed. MIT source
+rights are unchanged; no eligibility claim is made.
+
 Only this repository's source and build scripts may produce the project's
 signed artifacts. The `oss-build.yml` workflow creates Ekrannik.exe with product
 name `Ekrannik` and product/file version `0.1.0.0`. No website deployment is used.

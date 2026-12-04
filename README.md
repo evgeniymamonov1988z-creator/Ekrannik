@@ -3,8 +3,10 @@
 An independent MIT-licensed Windows screen recorder by Evgeniy Mamonov.
 Record your screen with microphone audio, pause and resume, then save a video.
 
-This repository contains the open-source edition. It has no three-day trial expiry,
-paid activation requirement, launch telemetry, or analytics browser pages.
+This repository contains the MIT-licensed source edition. The default application
+uses a three-day demo and the original activation mechanism. MIT grants permission
+to modify and redistribute the source; the demo is not a restriction on MIT rights.
+Launch telemetry and analytics browser pages remain disabled.
 It is separate from `Zapis-ekrana` and is not deployed to the commercial website.
 
 ## Requirements and source run

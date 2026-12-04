@@ -5,8 +5,9 @@ commercial site or other MAMONOV programs.
 
 Screen and microphone recordings are processed locally and saved on the user's
 computer. The application does not upload recordings and does not send launch
-telemetry or open analytics pages. Trial-related helper code remains in the source
-for historical compatibility but is disabled in this edition.
+telemetry or open analytics pages. The application uses the original three-day demo and local activation checks.
+These checks do not send launch telemetry. A user may explicitly open the purchase
+link in their browser; the commercial website then applies its own privacy policy.
 
 If FFmpeg is absent, the application asks permission before downloading it from
 GitHub's BtbN/FFmpeg-Builds project. GitHub and its delivery providers receive the

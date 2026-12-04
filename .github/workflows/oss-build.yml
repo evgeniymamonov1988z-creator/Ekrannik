@@ -37,7 +37,7 @@ jobs:
           repo = os.environ['GITHUB_REPOSITORY']
           tag = 'oss-preview-' + os.environ['GITHUB_RUN_ID']
           headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json'}
-          payload = {'tag_name': tag, 'target_commitish': os.environ['GITHUB_SHA'], 'name': 'Ekrannik OSS unsigned preview', 'body': 'MIT edition without trial expiry or launch analytics. Built from this repository. Code signing policy: https://github.com/' + repo + '/blob/master/CODE_SIGNING.md . SignPath Foundation application is pending; this release is not signed by SignPath.', 'prerelease': True, 'make_latest': 'false'}
+          payload = {'tag_name': tag, 'target_commitish': os.environ['GITHUB_SHA'], 'name': 'Ekrannik OSS unsigned preview', 'body': 'MIT source edition with a three-day demo and local activation; no launch analytics. Built from this repository. Code signing policy: https://github.com/' + repo + '/blob/master/CODE_SIGNING.md . SignPath Foundation application is pending; this release is not signed by SignPath.', 'prerelease': True, 'make_latest': 'false'}
           req = urllib.request.Request('https://api.github.com/repos/' + repo + '/releases', data=json.dumps(payload).encode(), headers=headers, method='POST')
           release = json.load(urllib.request.urlopen(req))
           data = open('Ekrannik-OSS.zip', 'rb').read()
