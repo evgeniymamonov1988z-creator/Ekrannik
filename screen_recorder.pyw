@@ -311,22 +311,8 @@ def _has_full_flag():
 
 
 def _is_demo_edition():
-    """Демо-сборка? Полная версия — если есть:
-      • файл лицензии с правильной меткой (это дал ключ активации), или
-      • метка полной версии full.flag.
-    Всё остальное — демо на 3 дня.
-    Метка демо (demo.flag) специально НЕ считается признаком полной версии:
-    скопировали папку, удалили файл — версия от этого полной не становится."""
-    try:
-        if _has_license() or _has_full_flag():
-            return False
-        # Файл лицензии есть, но метка не совпала (или повреждён) —
-        # считаем полной: человек уже заплатил, демо-режим ему не нужен.
-        if os.path.isfile(os.path.join(APP_DIR, LICENSE_FILE)):
-            return False
-        return True
-    except Exception:
-        return True
+    """The MIT edition has no trial expiry or paid activation requirement."""
+    return False
 
 
 # ============================================================
@@ -381,37 +367,8 @@ def _is_owner():
 
 
 def _demo_ping(code, status='demo', days=0):
-    """Один тихий фоновый сигнал: демо-копию запустили. Ничего не
-    блокирует и не задерживает; при любой ошибке молчит."""
-    if _is_owner():
-        return
-
-    def _send():
-        try:
-            import urllib.parse
-            import urllib.request
-            cid = _copy_id(code)
-            if not cid:
-                return
-            q = urllib.parse.urlencode({'instance': cid,
-                                        'status': status,
-                                        'days': int(days)})
-            req = urllib.request.Request(
-                _PING_URL + '?' + q,
-                headers={'User-Agent': 'MAMONOV-DemoPing/1.0'})
-            urllib.request.urlopen(req, timeout=3).read()
-        except Exception:
-            pass
-        # Тот же факт запуска отмечаем в Яндекс.Метрике напрямую из
-        # программы (через мини-страницу в системном браузере).
-        # Так Метрика видит настоящий визит человека, а не запрос сервера.
-        _metrika_launch_page(code)
-
-    try:
-        import threading
-        threading.Thread(target=_send, daemon=True).start()
-    except Exception:
-        pass
+    """Launch telemetry is disabled in the independent MIT edition."""
+    return
 
 
 
@@ -446,44 +403,8 @@ _LAUNCH_PAGE = {
 
 
 def _metrika_launch_page(code, force=False):
-    """Один раз на копию открыть служебную страницу в браузере, чтобы
-    Метрика сама засчитала запуск. Тихо: если не получилось —
-    ничего не происходит, программа работает как обычно.
-    force=True (Shift зажат) — открыть в любом режиме и каждый раз."""
-    try:
-        manual = force or _shift_down()
-        _launch_log('metrika: код=%s shift=%s' % (code, manual))
-        if _is_owner() and not manual:
-            _launch_log('metrika: владелец без Shift — страницу не открываем')
-            return
-        url = _LAUNCH_PAGE.get(str(code).upper())
-        if not url:
-            return
-        import hashlib
-        cid = _copy_id(code)
-        if not cid:
-            _launch_log('metrika: нет номера копии — пропуск')
-            return
-        os.makedirs(_DEMO_DIR, exist_ok=True)
-        tok = hashlib.sha1((cid + url).encode('utf-8')).hexdigest()[:8]
-        mark = os.path.join(_DEMO_DIR, f'.mh_{code}_{tok}')
-        if os.path.isfile(mark) and not manual:
-            _launch_log('metrika: уже показывали — повторно не открываем')
-            return
-        try:
-            with open(mark, 'w', encoding='utf-8') as fh:
-                fh.write(cid)
-        except Exception:
-            pass
-        import webbrowser
-        try:
-            opened = webbrowser.open(url, new=0, autoraise=False)
-        except Exception as e:
-            _launch_log('metrika: ошибка браузера %r' % (e,))
-            return
-        _launch_log('metrika: браузер=%s url=%s' % (bool(opened), url))
-    except Exception as e:
-        _launch_log('metrika: общая ошибка %r' % (e,))
+    """No analytics browser pages are opened by the MIT edition."""
+    return
 
 
 class DemoBlock:
@@ -734,6 +655,17 @@ def ensure_ffmpeg(root):
     found = find_ffmpeg()
     if found:
         return found
+
+    # Explicit permission before contacting the third-party download service.
+    from tkinter import messagebox
+    prompt = ("Для записи нужен FFmpeg. Скачать его с GitHub (BtbN/FFmpeg-Builds)? "
+              "GitHub получит обычные данные сетевого запроса, включая IP-адрес. "
+              "Можно отказаться и установить FFmpeg самостоятельно.") if LANG == 'ru' else (
+              "Recording requires FFmpeg. Download it from GitHub (BtbN/FFmpeg-Builds)? "
+              "GitHub receives normal connection information, including your IP address. "
+              "You may decline and install FFmpeg yourself.")
+    if not messagebox.askyesno("Ekrannik — FFmpeg", prompt, parent=root):
+        return None
 
     import urllib.request
     import zipfile

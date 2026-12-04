@@ -1,41 +1,48 @@
-# MAMONOV Запись экрана / MAMONOV Screen Recorder
+# Ekrannik (Экранник)
 
-Простая программа для записи экрана.
+An independent MIT-licensed Windows screen recorder by Evgeniy Mamonov.
+Record your screen with microphone audio, pause and resume, then save a video.
 
-## Возможности
-- Кнопка «Запись»: старт / пауза / продолжить
-- Кнопка «Сохранить»: стоп + склейка + файл готов
-- Кнопка «Обновить»: обновление из Git-репозитория
-- Кнопка «Лог»: просмотр лога, клик = копировать
-- Панелька не попадает в видео (Windows 10 2004+)
-- Звук с микрофона (если есть, с поддержкой кириллицы через bat-файл)
-- Весь экран
-- Минимум ресурсов (ffmpeg + аппаратное ускорение)
-- Папка на рабочем столе: Mamonov/Mamonov video/
+This repository contains the open-source edition. It has no three-day trial expiry,
+paid activation requirement, launch telemetry, or analytics browser pages.
+It is separate from `Zapis-ekrana` and is not deployed to the commercial website.
 
-## Требования
-- Windows 10+ (2004+ для скрытия панели из захвата)
-- Python 3.10+
-- ffmpeg (в bin/ рядом с программой или в PATH)
-- Git (для автообновления)
+## Requirements and source run
 
-## Запуск
-Двойной клик по `start.cmd` — откроет программу без чёрного окна.
+Windows 10 or later; Python 3.11; FFmpeg; PyAudioWPatch.
+Install Python dependencies with `python -m pip install -r requirements.txt`,
+then run `pythonw screen_recorder.pyw` (or `start.cmd`).
+Install FFmpeg in PATH, or allow the application's explicit download prompt.
 
-Или вручную: `pythonw screen_recorder.py`
+## Download and build
 
-## Файлы
-- `screen_recorder.py` — основная программа (со встроенным Updater)
-- `start.cmd` — запуск через pythonw (без консоли)
-- `install.py` — установщик (ffmpeg + Pillow + ярлык)
+Download previews from [Releases](https://github.com/evgeniymamonov1988z-creator/Ekrannik/releases).
+Use the **Open Source Windows build** workflow in GitHub Actions.
+Builds are unsigned unless a release explicitly states otherwise. Do not treat
+an unsigned preview as a SignPath-approved release.
 
-## Лицензия
+## Code signing policy
 
-Распространяется под лицензией MIT — см. [LICENSE](LICENSE).
+See [Code signing policy](CODE_SIGNING.md). We are preparing an application to
+SignPath Foundation. No approval, certificate or SignPath signature is claimed.
 
-© 2026 Мамонов Евгений Геннадьевич (Evgeniy Mamonov)
+## Privacy and dependencies
 
-Исходный код открыт: сборка, модификация и распространение разрешены
-на условиях MIT. Программа предоставляется «как есть», без гарантий.
+See [Privacy policy](PRIVACY.md) and [Third-party notices](THIRD_PARTY_NOTICES.md).
+Recordings remain on the user's computer; choose the recording destination in the app.
 
-Контакты: info@evgeniymamonov.com | https://evgeniymamonov.com
+## Uninstall
+
+For the portable preview: close the application and delete its executable and
+extracted folder. Delete `%APPDATA%\MAMONOV` only if no other MAMONOV application
+uses it. FFmpeg downloaded by this edition is stored under the user's
+`Mamonov/Mamonov video/bin` recording directory; remove only the unwanted
+FFmpeg files, not recordings. Source installation can create shortcuts and a
+program folder; remove these manually if you used `install.py`.
+
+## License and maintainer
+
+[MIT License](LICENSE). Copyright © 2026 Evgeniy Mamonov
+(Мамонов Евгений Геннадьевич). Third-party software retains its own licenses.
+Maintainer: [evgeniymamonov1988z-creator](https://github.com/evgeniymamonov1988z-creator).
+Contact: info@evgeniymamonov.com.
